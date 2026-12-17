@@ -1,6 +1,6 @@
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { format, parseISO, addDays, subDays, isWeekend } from 'date-fns';
-import { getEventsForPersonOnDate, getTogetherOnDate, getNotesForDate, getTravelEventsForDate, getPlansForDate, coversDate } from '../../utils/eventUtils';
+import { getEventsForPersonOnDate, getNotesForDate, getTravelEventsForDate, getPlansForDate, coversDate, resolveDisplayCity } from '../../utils/eventUtils';
 import { PLAN_CATEGORIES } from '../forms/PlanForm';
 import { isDateToday } from '../../utils/dateUtils';
 import { lookupFlight, getApiKey } from '../../services/flightLookup';
@@ -968,7 +968,6 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
   const [dragTooltip, setDragTooltip] = useState(null); // { x, y, date }
 
   const today         = isDateToday(dateStr);
-  const together      = getTogetherOnDate(events, dateStr);
   const zachEvents    = getEventsForPersonOnDate(events, 'zach',    dateStr);
   const arianneEvents = getEventsForPersonOnDate(events, 'arianne', dateStr);
   const travelEvents  = getTravelEventsForDate(events, dateStr);
@@ -976,6 +975,11 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
   const notes         = getNotesForDate(events, dateStr);
 
   // Location color metadata for person cells
+  // Auto-detect together: same non-null city for both on this date
+  const zachCity    = resolveDisplayCity(zachEvents);
+  const arianneCity = resolveDisplayCity(getEventsForPersonOnDate(events, 'arianne', dateStr));
+  const together    = !!(zachCity && arianneCity && zachCity === arianneCity);
+
   const zachLocMeta = getLocationMeta(zachEvents.find(e => e.type === 'location')?.city);
   const arLocMeta   = getLocationMeta(arianneEvents.find(e => e.type === 'location')?.city);
 
@@ -989,15 +993,6 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
   function handleInlineSave(event) {
     onSaveEvent?.(event);
     setInlineOpen(false);
-  }
-
-  function handleToggleTogether() {
-    if (together) {
-      const ev = events.find(e => e.type === 'together' && coversDate(e, dateStr));
-      if (ev?.id) onDeleteEvent?.(ev.id);
-    } else {
-      onSaveEvent?.({ type: 'together', dateFrom: dateStr, dateTo: dateStr });
-    }
   }
 
   function handleToggleKids(locationEvent) {
@@ -1141,15 +1136,7 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
           <span className={`text-sm font-bold leading-tight mt-0.5 ${
             today ? 'text-indigo-700' : 'text-gray-800'
           }`}>{dayNum}</span>
-          {!isReadOnly ? (
-            <button
-              onClick={e => { e.stopPropagation(); handleToggleTogether(); }}
-              title={together ? 'Together — tap to remove' : 'Tap to mark as together'}
-              className={`text-sm mt-1.5 cursor-pointer transition-opacity leading-none ${together ? 'opacity-100' : 'opacity-20 hover:opacity-60'}`}
-            >💚</button>
-          ) : (
-            together && <span className="text-sm mt-1.5">💚</span>
-          )}
+          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-10'}`}>🩷</span>
           <DayBadges
             holidayName={holidayName}
             games={games}
