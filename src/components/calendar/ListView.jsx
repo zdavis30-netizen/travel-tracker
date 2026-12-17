@@ -1136,7 +1136,7 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
           <span className={`text-sm font-bold leading-tight mt-0.5 ${
             today ? 'text-indigo-700' : 'text-gray-800'
           }`}>{dayNum}</span>
-          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-10'}`}>🩷</span>
+          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-10'}`}>💗</span>
           <DayBadges
             holidayName={holidayName}
             games={games}
