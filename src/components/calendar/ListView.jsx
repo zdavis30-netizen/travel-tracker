@@ -1142,10 +1142,12 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
           <span className={`text-sm font-bold leading-tight mt-0.5 ${
             today ? 'text-indigo-700' : 'text-gray-800'
           }`}>{dayNum}</span>
-          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-15'}`} style={{ color: '#FF85B3' }}>♥</span>
-          {['2027-02-04','2027-02-05','2027-02-06'].includes(dateStr) && (
-            <span className="text-sm leading-none mt-0.5">💍</span>
-          )}
+          <span className="flex items-center gap-0.5 mt-1.5 leading-none">
+            <span className={`text-sm transition-opacity ${together ? 'opacity-100' : 'opacity-15'}`} style={{ color: '#FF85B3' }}>♥</span>
+            {['2027-02-04','2027-02-05','2027-02-06'].includes(dateStr) && (
+              <span className="text-xs">💍</span>
+            )}
+          </span>
           <DayBadges
             holidayName={holidayName}
             games={games}
