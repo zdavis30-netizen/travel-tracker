@@ -1366,9 +1366,11 @@ function ColumnHeader({ isReadOnly }) {
 
 // ── Day builders ──────────────────────────────────────────────────────────────
 
-function buildUpcomingDays(count = 120) {
+function buildUpcomingDays() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
+  const end = new Date('2027-12-31');
+  const count = Math.max(180, Math.ceil((end - today) / 86400000) + 1);
   return Array.from({ length: count }, (_, i) =>
     format(addDays(today, i), 'yyyy-MM-dd')
   );
@@ -1389,7 +1391,7 @@ export function ListView({ events, onDayClick, onAddEntry, onSaveEvent, onEditEv
   const [showArchive, setShowArchive] = useState(false);
   const { holidays, games, birthdays } = useExternalEvents();
 
-  const upcomingDays = useMemo(() => buildUpcomingDays(180), []);
+  const upcomingDays = useMemo(() => buildUpcomingDays(), []);
   const pastDays     = useMemo(() => buildPastDays(180),    []);
   const days = showArchive ? pastDays : upcomingDays;
 
@@ -1408,7 +1410,7 @@ export function ListView({ events, onDayClick, onAddEntry, onSaveEvent, onEditEv
       {/* Archive toggle */}
       <div className="flex items-center justify-between px-1">
         <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-          {showArchive ? 'Past 6 months' : 'Upcoming 6 months'}
+          {showArchive ? 'Past 6 months' : 'Upcoming through 2027'}
         </span>
         <button
           onClick={() => setShowArchive(v => !v)}
