@@ -17,7 +17,6 @@ export function Header({
         <div className="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between gap-4">
           {/* Left: title + status */}
           <div className="flex items-center gap-3">
-            <span className="text-xl">✈️</span>
             <h1 className="text-base font-semibold text-gray-900 tracking-tight">Travel Tracker</h1>
             {isLive && (
               <span className="hidden sm:flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
@@ -38,7 +37,7 @@ export function Header({
               onClick={onOpenBookings}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
             >
-              🗂 Bookings
+              ✈️ Flights
             </button>
 
             {!isReadOnly && onImport && (
