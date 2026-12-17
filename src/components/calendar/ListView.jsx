@@ -1137,6 +1137,9 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
             today ? 'text-indigo-700' : 'text-gray-800'
           }`}>{dayNum}</span>
           <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-10'}`}>💗</span>
+          {['2027-02-04','2027-02-05','2027-02-06'].includes(dateStr) && (
+            <span className="text-sm leading-none mt-0.5">💍</span>
+          )}
           <DayBadges
             holidayName={holidayName}
             games={games}
