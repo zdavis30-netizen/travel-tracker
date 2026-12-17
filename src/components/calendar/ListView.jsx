@@ -94,16 +94,16 @@ function TogetherStats({ events, upcomingDays }) {
   }
 
   return (
-    <div className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 rounded-xl px-4 py-4">
+    <div className="bg-gradient-to-br from-pink-50 to-rose-50 border border-pink-100 rounded-xl px-4 py-4">
       {/* Headline */}
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-lg">💚</span>
+        <span className="text-lg" style={{ color: '#FF85B3' }}>♥</span>
         <div>
-          <p className="text-sm font-bold text-emerald-800">
-            {total} day{total !== 1 ? 's' : ''} together in the next 6 months
+          <p className="text-sm font-bold text-pink-800">
+            {total} day{total !== 1 ? 's' : ''} together through 2027
           </p>
           {daysUntil !== null && (
-            <p className="text-[11px] text-emerald-600 mt-0.5">
+            <p className="text-[11px] text-pink-500 mt-0.5">
               {daysUntil === 0
                 ? '🎉 You\'re together today!'
                 : daysUntil === 1
@@ -120,18 +120,24 @@ function TogetherStats({ events, upcomingDays }) {
           {months.map(({ label, count }) => (
             <div key={label} className="flex-shrink-0 flex flex-col items-center gap-1">
               {/* Mini bar */}
-              <div className="w-8 h-10 bg-emerald-100 rounded-md flex items-end overflow-hidden">
+              <div className="w-8 h-10 bg-pink-100 rounded-md flex items-end overflow-hidden">
                 <div
-                  className="w-full bg-emerald-400 rounded-md transition-all"
-                  style={{ height: `${Math.round((count / maxCount) * 100)}%` }}
+                  className="w-full rounded-md transition-all"
+                  style={{ height: `${Math.round((count / maxCount) * 100)}%`, backgroundColor: '#FF85B3' }}
                 />
               </div>
-              <span className="text-[10px] font-semibold text-emerald-700">{count}d</span>
-              <span className="text-[10px] text-emerald-500">{label}</span>
+              <span className="text-[10px] font-semibold text-pink-600">{count}d</span>
+              <span className="text-[10px] text-pink-400">{label}</span>
             </div>
           ))}
         </div>
       )}
+
+      {/* Wedding date */}
+      <div className="mt-3 pt-2.5 border-t border-pink-100 flex items-center gap-2">
+        <span className="text-base">💍</span>
+        <span className="text-xs font-semibold text-pink-700">Wedding · Feb 5, 2027</span>
+      </div>
     </div>
   );
 }
@@ -1136,7 +1142,7 @@ function DayRow({ dateStr, events, onDayClick, onAddEntry, onSaveEvent, onEditEv
           <span className={`text-sm font-bold leading-tight mt-0.5 ${
             today ? 'text-indigo-700' : 'text-gray-800'
           }`}>{dayNum}</span>
-          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-10'}`}>💗</span>
+          <span className={`text-sm mt-1.5 leading-none transition-opacity ${together ? 'opacity-100' : 'opacity-15'}`} style={{ color: '#FF85B3' }}>♥</span>
           {['2027-02-04','2027-02-05','2027-02-06'].includes(dateStr) && (
             <span className="text-sm leading-none mt-0.5">💍</span>
           )}
